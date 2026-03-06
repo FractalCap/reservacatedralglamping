@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamping Reservas de Catedral | Boutique</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #FAFAFA;
+            --text-main: #2C2C2C;
+            --text-muted: #7A7A7A;
+            --accent: #8C7A6B; 
+            --white: #FFFFFF;
+            --border-color: #EAEAEA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden; /* Evita scroll horizontal accidental */
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* =========================================
+           1. NAVEGACIÓN (Menú Profesional)
+           ========================================= */
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            color: var(--white);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Ocultar checkbox del menú hamburguesa */
+        #menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--white);
+            user-select: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* =========================================
+           2. HEADER / HERO SECTION
+           ========================================= */
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        /* =========================================
+           3. SECCIÓN DE PLANES
+           ========================================= */
+        .plans-section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 4rem;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* =========================================
+           4. TARJETAS MINIMALISTAS
+           ========================================= */
+        .card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .card.luxury {
+            border: 1px solid var(--accent);
+            position: relative;
+        }
+
+        .card.luxury::before {
+            content: "Recomendado";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            padding: 0.3rem 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .card .features {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 2rem;
+        }
+
+        .card .features li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding: 0.8rem 0;
+            text-align: center;
+            border-bottom: 1px solid #F5F5F5;
+        }
+
+        .card .features li:first-child {
+            border-top: 1px solid #F5F5F5;
+        }
+
+        .card .features li strong {
+            color: var(--text-main);
+            font-weight: 400;
+        }
+
+        .card .time-info {
+            padding: 1rem 0;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .card .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-main);
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        .card .btn:hover {
+            background-color: var(--text-main);
+            color: var(--white);
+        }
+
+        .card.luxury .btn {
+            background-color: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        .card.luxury .btn:hover {
+            background-color: #7A695A;
+            border-color: #7A695A;
+        }
+
+        /* =========================================
+           5. FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--text-main);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           6. RESPONSIVE DESIGN (Móviles y Tablets)
+           ========================================= */
+        @media (max-width: 768px) {
+            /* Navegación Móvil */
+            nav {
+                padding: 1.5rem 5%;
+                flex-wrap: wrap;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background-color: rgba(44, 44, 44, 0.98); /* Fondo oscuro semitransparente */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 2rem 0;
+                text-align: center;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            /* Mostrar menú al hacer clic en la hamburguesa */
+            #menu-toggle:checked ~ .nav-links {
+                display: flex;
+            }
+
+            /* Ajustes Hero Móvil */
+            header h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            /* Ajustes Planes Móvil */
+            .plans-section {
+                padding: 3rem 1rem; /* Menos padding lateral para aprovechar pantalla */
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            /* Ajustes Tarjetas Móvil */
+            .card {
+                padding: 2rem 1.5rem; /* Tarjetas ligeramente más compactas */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Catedral</div>
+        
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">&#9776;</label>
+        
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#planes">Planes</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Glamping Reservas</h1>
+        <p>Encuentra tu escapada perfecta conectando con la naturaleza en su máxima expresión.</p>
+    </header>
+
+    <section id="planes" class="plans-section">
+        <h2 class="section-title">Nuestras Experiencias</h2>
+        
+        <div class="grid">
+            
+            <div class="card">
+                <h3>Plan Pareja</h3>
+                <div class="price">$360.000</div>
+                <ul class="features">
+                    <li>Glamping con cama doble</li>
+                    <li>Baño privado</li>
+                    <li>Televisión y Wifi</li>
+                    <li>Malla catamarán</li>
+                    <li>Jacuzzi en zona de spa</li>
+                    <li>Fogata</li>
+                    <li>Cóctel de bienvenida</li>
+                    <li>Desayuno tipo Americano</li>
+                </ul>
+                <div class="time-info">
+                    Check-in: 2:00 PM - 6:00 PM<br>
+                    Check-out: 12:00 PM
+                </div>
+                <a href="#" class="btn">Reservar</a>
+            </div>
+
+            <div class="card">
+                <h3>Plan Deluxe</h3>
+                <div class="price">$470.000</div>
+                <ul class="features">
+                    <li>Glamping con cama doble</li>
+                    <li>Baño privado</li>
+                    <li>Televisión y Wifi</li>
+                    <li>Malla catamarán</li>
+                    <li>Jacuzzi en zona de spa</li>
+                    <li>Fogata</li>
+                    <li>Cóctel de bienvenida</li>
+                    <li><strong>Cena para 2 personas</strong></li>
+                    <li>Desayuno tipo Americano</li>
+                </ul>
+                <div class="time-info">
+                    Check-in: 2:00 PM - 6:00 PM<br>
+                    Check-out: 12:00 PM
+                </div>
+                <a href="#" class="btn">Reservar</a>
+            </div>
+
+            <div class="card luxury">
+                <h3>Plan Luxury</h3>
+                <div class="price">$570.000</div>
+                <ul class="features">
+                    <li>Glamping con cama doble</li>
+                    <li>Baño privado</li>
+                    <li>Televisión y Wifi</li>
+                    <li><strong>Sala y comedor</strong></li>
+                    <li><strong>Jacuzzi privado</strong></li>
+                    <li>Fogata exclusiva</li>
+                    <li>Cóctel de bienvenida</li>
+                    <li>Cena para 2 personas</li>
+                    <li>Desayuno tipo Americano</li>
+                </ul>
+                <div class="time-info">
+                    Check-in: 2:00 PM - 6:00 PM<br>
+                    Check-out: 12:00 PM
+                </div>
+                <a href="#" class="btn">Reservar</a>
+            </div>
+
+            <div class="card">
+                <h3>Pasadía</h3>
+                <div class="price">$330.000</div>
+                <ul class="features">
+                    <li>Glamping con cama doble</li>
+                    <li>Baño privado</li>
+                    <li>Televisión y Wifi</li>
+                    <li>Malla catamarán</li>
+                    <li>Jacuzzi en zona de spa</li>
+                    <li><strong>Almuerzo para 2 personas</strong></li>
+                </ul>
+                <div class="time-info">
+                    Ingreso: Desde las 8:00 AM<br>
+                    Salida: 5:00 PM
+                </div>
+                <a href="#" class="btn">Reservar</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Glamping Reservas de Catedral. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
